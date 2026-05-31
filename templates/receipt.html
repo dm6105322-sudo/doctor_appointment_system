@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AI Receipt</title>
+
+<link rel="stylesheet"
+href="/static/css/style.css">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+
+    overflow:hidden;
+
+    padding:20px;
+}
+
+/* =========================
+   AI GLOW BACKGROUND
+========================= */
+
+body::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:700px;
+
+    height:700px;
+
+    background:
+    linear-gradient(#00f7ff,#bc13fe);
+
+    border-radius:50%;
+
+    filter:blur(180px);
+
+    opacity:0.35;
+
+    animation:bgMove 8s infinite alternate;
+}
+
+@keyframes bgMove{
+
+    0%{
+        transform:translate(-200px,-100px);
+    }
+
+    100%{
+        transform:translate(200px,100px);
+    }
+}
+
+/* =========================
+   RECEIPT CARD
+========================= */
+
+.card{
+
+    position:relative;
+
+    width:420px;
+
+    padding:25px;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    border:
+    1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+    0 0 25px rgba(0,247,255,0.5),
+    0 0 50px rgba(188,19,254,0.4);
+
+    animation:rotateCard 1s ease;
+}
+
+/* =========================
+   CARD ANIMATION
+========================= */
+
+@keyframes rotateCard{
+
+    from{
+        opacity:0;
+        transform:
+        rotateY(360deg)
+        scale(0.5);
+    }
+
+    to{
+        opacity:1;
+        transform:
+        rotateY(0deg)
+        scale(1);
+    }
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.card h1{
+
+    text-align:center;
+
+    margin-bottom:18px;
+
+    color:white;
+
+    font-size:30px;
+
+    text-shadow:
+    0 0 15px #00f7ff;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.card p{
+
+    margin:10px 0;
+
+    padding:10px 14px;
+
+    border-radius:12px;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    color:#f1f1f1;
+
+    font-size:16px;
+
+    transition:0.4s;
+}
+
+.card p:hover{
+
+    transform:scale(1.02);
+
+    background:
+    rgba(255,255,255,0.15);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.card button{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:18px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+    270deg,
+    #00f7ff,
+    #bc13fe,
+    #2563eb,
+    #00f7ff
+    );
+
+    background-size:400% 400%;
+
+    animation:
+    glowMove 5s ease infinite;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.4s;
+
+    box-shadow:
+    0 0 15px #00f7ff,
+    0 0 30px #bc13fe;
+}
+
+/* BUTTON HOVER */
+
+.card button:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:
+    0 0 20px #00f7ff,
+    0 0 40px #bc13fe;
+}
+
+/* BUTTON ANIMATION */
+
+@keyframes glowMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px){
+
+    .card{
+
+        width:95%;
+
+        padding:20px;
+    }
+
+    .card h1{
+
+        font-size:25px;
+    }
+
+    .card p{
+
+        font-size:14px;
+    }
+
+    .card button{
+
+        font-size:14px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>
+Appointment Receipt
+</h1>
+
+<p>
+Name : {{a.patient_name}}
+</p>
+
+<p>
+Father Name : {{a.father_name}}
+</p>
+
+<p>
+Hospital : {{a.hospital}}
+</p>
+
+<p>
+Doctor : {{a.doctor}}
+</p>
+
+<p>
+Date : {{a.date}}
+</p>
+
+<p>
+Time : {{a.time}}
+</p>
+
+<p>
+Payment Method : {{a.payment_method}}
+</p>
+
+<p>
+Amount : ₹{{a.amount}}
+</p>
+
+<a href="/download">
+
+<button>
+Download Receipt
+</button>
+
+</a>
+
+</div>
+
+</body>
+
+</html>

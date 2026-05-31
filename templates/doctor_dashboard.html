@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Dashboard</title>
+
+<link rel="stylesheet"
+href="/static/css/style.css">
+
+<script src="/static/js/script.js"></script>
+
+<style>
+
+.doctor-header{
+    background:#0a66c2;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.doctor-container{
+    padding:20px;
+}
+
+.doctor-card{
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.patient-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+.patient-table th{
+    background:#0a66c2;
+    color:white;
+    padding:12px;
+}
+
+.patient-table td{
+    padding:12px;
+    border:1px solid #ccc;
+    text-align:center;
+}
+
+.status{
+    padding:5px 15px;
+    border-radius:20px;
+    color:white;
+    font-size:14px;
+}
+
+.pending{
+    background:orange;
+}
+
+.completed{
+    background:green;
+}
+
+.logout-btn{
+    background:red;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#222;
+    position:fixed;
+    left:0;
+    top:0;
+    transition:0.5s;
+    overflow:auto;
+}
+
+.sidebar.hide{
+    left:-250px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    padding:15px;
+    text-decoration:none;
+}
+
+.main-content{
+    margin-left:250px;
+    transition:0.5s;
+}
+
+.profile-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile-box img{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2 style="color:white; text-align:center;">
+Doctor Panel
+</h2>
+
+<a href="#">
+Dashboard
+</a>
+
+<a href="#">
+Appointments
+</a>
+
+<a href="#">
+Patients
+</a>
+
+<a href="#">
+Reports
+</a>
+
+<a href="/logout">
+Logout
+</a>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+<!-- Header -->
+
+<div class="doctor-header">
+
+<button onclick="toggleSidebar()">
+☰
+</button>
+
+<h2>
+Doctor Dashboard
+</h2>
+
+<div class="profile-box">
+
+<img src="/static/images/doctor.png">
+
+<span>
+Dr. Sharma
+</span>
+
+</div>
+
+</div>
+
+<!-- Dashboard Content -->
+
+<div class="doctor-container">
+
+<!-- Welcome Box -->
+
+<div class="doctor-card">
+
+<h2>
+Welcome Doctor
+</h2>
+
+<p>
+Manage patient appointments and reports here.
+</p>
+
+</div>
+
+<!-- Appointment Table -->
+
+<div class="doctor-card">
+
+<h2>
+Today's Appointments
+</h2>
+
+<table class="patient-table">
+
+<tr>
+
+<th>
+Patient Name
+</th>
+
+<th>
+Disease
+</th>
+
+<th>
+Appointment Date
+</th>
+
+<th>
+Time
+</th>
+
+<th>
+Payment
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+<tr>
+
+<td>
+Rahul Sharma
+</td>
+
+<td>
+Bone Specialist
+</td>
+
+<td>
+2026-05-26
+</td>
+
+<td>
+10:30 AM
+</td>
+
+<td>
+₹500
+</td>
+
+<td>
+<span class="status pending">
+Pending
+</span>
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+Aman Verma
+</td>
+
+<td>
+Heart Specialist
+</td>
+
+<td>
+2026-05-26
+</td>
+
+<td>
+12:00 PM
+</td>
+
+<td>
+₹500
+</td>
+
+<td>
+<span class="status completed">
+Completed
+</span>
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- Patient Details -->
+
+<div class="doctor-card">
+
+<h2>
+Patient Details
+</h2>
+
+<p>
+Name : Rahul Sharma
+</p>
+
+<p>
+Age : 24
+</p>
+
+<p>
+Mobile : 9876543210
+</p>
+
+<p>
+Address : Lucknow
+</p>
+
+<p>
+Disease : Bone Problem
+</p>
+
+</div>
+
+<!-- Reports -->
+
+<div class="doctor-card">
+
+<h2>
+Doctor Reports
+</h2>
+
+<p>
+Total Patients : 50
+</p>
+
+<p>
+Today's Appointments : 10
+</p>
+
+<p>
+Completed Appointments : 35
+</p>
+
+<p>
+Pending Appointments : 15
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Profile</title>
+
+<link rel="stylesheet"
+href="/static/css/style.css">
+
+<style>
+
+/* =========================
+   PROFILE CONTAINER
+========================= */
+
+.profile-container{
+
+    margin-left:270px;
+
+    min-height:100vh;
+
+    padding:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:0.4s;
+}
+
+/* FULL SCREEN AFTER TOGGLE */
+
+.profile-container.full{
+
+    margin-left:0;
+
+    width:100%;
+}
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.profile-card{
+
+    width:500px;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    text-align:center;
+
+    border:
+    1px solid rgba(255,255,255,0.1);
+
+    box-shadow:
+    0 0 30px rgba(37,99,235,0.3);
+
+    animation:fadeUp 0.8s ease;
+}
+
+/* PROFILE IMAGE */
+
+.profile-card img{
+
+    width:160px;
+
+    height:160px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:5px solid #2563eb;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 0 25px rgba(37,99,235,0.7);
+
+    transition:0.5s;
+}
+
+.profile-card img:hover{
+
+    transform:
+    rotate(360deg)
+    scale(1.05);
+}
+
+/* USER NAME */
+
+.profile-card h1{
+
+    color:#60a5fa;
+
+    margin-bottom:15px;
+
+    font-size:35px;
+}
+
+/* TEXT */
+
+.profile-card p{
+
+    font-size:18px;
+
+    margin-top:10px;
+
+    color:#ddd;
+}
+
+/* BUTTON */
+
+.edit-btn{
+
+    margin-top:25px;
+
+    background:
+    linear-gradient(90deg,#2563eb,#60a5fa);
+
+    color:white;
+
+    border:none;
+
+    padding:14px 30px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    transition:0.4s;
+}
+
+.edit-btn:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+    0 0 20px rgba(37,99,235,0.6);
+}
+
+/* =========================
+   NAVBAR FIX
+========================= */
+
+.navbar{
+
+    transition:0.4s;
+}
+
+.navbar.full{
+
+    margin-left:0;
+
+    width:100%;
+}
+
+/* =========================
+   USER BOX
+========================= */
+
+.user-box{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:5px;
+}
+
+.user-box img{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid #60a5fa;
+}
+
+.user-box span{
+
+    color:white;
+
+    font-size:14px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .profile-container{
+
+        margin-left:0;
+
+        padding:20px;
+    }
+
+    .profile-card{
+
+        width:100%;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<div class="sidebar">
+
+<a href="/dashboard">
+Dashboard
+</a>
+
+<a href="/appointments">
+Appointments
+</a>
+
+<a href="/profile">
+Profile
+</a>
+
+<a href="/logout">
+Logout
+</a>
+
+</div>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<div class="navbar">
+
+<button class="menu-btn"
+onclick="toggleSidebar()">
+☰
+</button>
+
+<h2>
+Patient Profile
+</h2>
+
+<div class="user-box">
+
+<img
+src="{{ url_for('static', filename='uploads/' + photo) }}">
+
+<span>
+{{user}}
+</span>
+
+</div>
+
+</div>
+
+<!-- =========================
+     PROFILE SECTION
+========================= -->
+
+<div class="profile-container">
+
+<div class="profile-card">
+
+<img
+src="{{ url_for('static', filename='uploads/' + photo) }}">
+
+<h1>
+{{user}}
+</h1>
+
+<p>
+Welcome to your profile dashboard
+</p>
+
+<p>
+Manage your appointments and details
+</p>
+
+<button class="edit-btn">
+Edit Profile
+</button>
+
+</div>
+
+</div>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+function toggleSidebar(){
+
+    let sidebar =
+    document.querySelector(".sidebar");
+
+    let profile =
+    document.querySelector(".profile-container");
+
+    let navbar =
+    document.querySelector(".navbar");
+
+    sidebar.classList.toggle("hide");
+
+    profile.classList.toggle("full");
+
+    navbar.classList.toggle("full");
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Appointments</title>
+
+<link rel="stylesheet"
+href="/static/css/style.css">
+
+<style>
+
+.appointment-container{
+
+    margin-left:270px;
+    padding:30px;
+    min-height:100vh;
+
+}
+
+.appointment-title{
+
+    font-size:35px;
+    margin-bottom:30px;
+    color:#60a5fa;
+
+}
+
+.table-box{
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    overflow:hidden;
+
+}
+
+table th{
+
+    background:#2563eb;
+    color:white;
+    padding:15px;
+    text-align:left;
+
+}
+
+table td{
+
+    padding:15px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    color:white;
+
+}
+
+table tr:hover{
+
+    background:rgba(255,255,255,0.05);
+
+}
+
+.status{
+
+    background:#22c55e;
+    padding:8px 15px;
+    border-radius:20px;
+    color:white;
+    font-size:14px;
+
+}
+
+.no-data{
+
+    text-align:center;
+    margin-top:100px;
+    font-size:30px;
+    color:#ccc;
+
+}
+
+.user-box{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+}
+
+.user-box img{
+
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    object-fit:cover;
+
+}
+
+@media(max-width:768px){
+
+    .appointment-container{
+        margin-left:0;
+        padding:15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+SIDEBAR
+========================= -->
+
+<div class="sidebar">
+
+<a href="/dashboard">
+Dashboard
+</a>
+
+<a href="/appointments">
+Appointments
+</a>
+
+<a href="/profile">
+Profile
+</a>
+
+<a href="/logout">
+Logout
+</a>
+
+</div>
+
+<!-- =========================
+NAVBAR
+========================= -->
+
+<div class="navbar">
+
+<button class="menu-btn"
+onclick="toggleSidebar()">
+☰
+</button>
+
+<h2>
+My Appointments
+</h2>
+
+<div class="user-box">
+
+<img
+src="/static/uploads/{{photo}}">
+
+<span>
+{{user}}
+</span>
+
+</div>
+
+</div>
+
+<!-- =========================
+APPOINTMENTS TABLE
+========================= -->
+
+<div class="appointment-container">
+
+<h1 class="appointment-title">
+
+Booked Appointments
+
+</h1>
+
+{% if appointments %}
+
+<div class="table-box">
+
+<table>
+
+<tr>
+
+<th>Patient Name</th>
+
+<th>Father Name</th>
+
+<th>Doctor</th>
+
+<th>Hospital</th>
+
+<th>Date</th>
+
+<th>Time</th>
+
+<th>Payment</th>
+
+<th>Status</th>
+
+</tr>
+
+{% for a in appointments %}
+
+<tr>
+
+<td>
+{{a.patient_name}}
+</td>
+
+<td>
+{{a.father_name}}
+</td>
+
+<td>
+{{a.doctor}}
+</td>
+
+<td>
+{{a.hospital}}
+</td>
+
+<td>
+{{a.date}}
+</td>
+
+<td>
+{{a.time}}
+</td>
+
+<td>
+₹ {{a.amount}}
+</td>
+
+<td>
+
+<span class="status">
+
+Booked
+
+</span>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% else %}
+
+<div class="no-data">
+
+No Appointment Found
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- =========================
+SCRIPT
+========================= -->
+
+<script>
+
+function toggleSidebar(){
+
+    let sidebar =
+    document.querySelector(".sidebar");
+
+    sidebar.classList.toggle("hide");
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/css/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment</title>
+</head>
+
+<body>
+
+<div class="payment-container">
+
+<form method="POST" class="payment-card">
+
+<h1>💳 Payment</h1>
+<p class="subtext">Secure Doctor Appointment Payment</p>
+
+<!-- DEFAULT IMAGE -->
+<div class="payment-image">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png" alt="payment">
+</div>
+
+<select name="method">
+<option>UPI</option>
+<option>ATM Card</option>
+<option>Paytm</option>
+<option>Google Pay</option>
+</select>
+
+<button type="submit" onclick="fakePayment()">
+🚀 Proceed Payment
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

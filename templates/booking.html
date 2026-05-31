@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/css/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment</title>
+</head>
+
+<body>
+
+<div class="booking-container">
+
+<form method="POST" class="booking-form">
+
+<h1>🩺 Book Appointment</h1>
+<p class="subtext">Fill details carefully</p>
+
+<input type="text" name="patient_name" placeholder="Patient Name" required>
+<input type="text" name="father_name" placeholder="Father Name" required>
+
+<div class="row">
+<input type="text" name="mobile" placeholder="Mobile">
+<input type="text" name="age" placeholder="Age">
+</div>
+
+<input type="text" name="address" placeholder="Address">
+<input type="email" name="email" placeholder="Email">
+
+<div class="row">
+<select name="gender">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input type="date" name="date">
+</div>
+
+<input type="time" name="time">
+
+<!-- HOSPITAL SELECT -->
+<label>Hospital</label>
+<select name="hospital" required>
+    <option value="">Select Hospital</option>
+    <option value="City Care Hospital">City Care Hospital</option>
+    <option value="Apollo Hospital">Apollo Hospital</option>
+    <option value="Medanta Hospital">Medanta Hospital</option>
+    <option value="Max Hospital">Max Hospital</option>
+</select>
+
+<!-- SPECIALIST SELECT -->
+<label>Specialist</label>
+<select name="specialist" id="specialist" onchange="updateDoctors()" required>
+    <option value="">Select Disease Type</option>
+    <option value="bone">Bone Specialist</option>
+    <option value="heart">Heart Specialist</option>
+    <option value="eye">Eye Specialist</option>
+    <option value="skin">Skin Specialist</option>
+    <option value="dental">Dentist</option>
+</select>
+
+<!-- DOCTOR SELECT -->
+<label>Doctor</label>
+<select name="doctor" id="doctor" required>
+    <option value="">Select Doctor</option>
+</select>
+
+<button type="submit">🚀 Book Appointment</button>
+
+</form>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+function updateDoctors(){
+
+    let specialist = document.getElementById("specialist").value;
+    let doctor = document.getElementById("doctor");
+
+    doctor.innerHTML = "";
+
+    let data = {
+        bone: ["Dr. Amit Sharma", "Dr. Raj Verma"],
+        heart: ["Dr. Neha Gupta", "Dr. Sandeep Singh"],
+        eye: ["Dr. Priya Mehta", "Dr. Vikram Jain"],
+        skin: ["Dr. Anjali Kapoor", "Dr. Rohit Saxena"],
+        dental: ["Dr. Karan Malhotra", "Dr. Simran Kaur"]
+    };
+
+    if(data[specialist]){
+        data[specialist].forEach(name => {
+            let option = document.createElement("option");
+            option.value = name;
+            option.text = name;
+            doctor.appendChild(option);
+        });
+    } else {
+        let option = document.createElement("option");
+        option.text = "Select Specialist first";
+        doctor.appendChild(option);
+    }
+}
+</script>
+
+</body>
+</html>
